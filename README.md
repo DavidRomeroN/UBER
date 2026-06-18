@@ -1,38 +1,62 @@
-# Uber Data Analytics | Modern Data Engineering GCP Project
+# Pipeline ETL de Datos Uber | Google Cloud Platform
 
-## Introduction
+Proyecto de **ingeniería de datos de extremo a extremo** que extrae datos de viajes desde Cloud Storage, los transforma con un modelo dimensional en Mage AI, los carga en BigQuery y los visualiza en Looker Studio.
 
-The goal of this project is to perform data analytics on Uber data using various tools and technologies, including GCP Storage, Python, Compute Instance, Mage Data Pipeline Tool, BigQuery, and Looker Studio.
+**Autor:** David Romero N.  
+**Repositorio:** [github.com/DavidRomeroN/UBER](https://github.com/DavidRomeroN/UBER)
 
-## Architecture 
-<img src="architecture.jpg">
+---
 
-## Technology Used
-- Programming Language - Python
+## Qué hace este proyecto
 
-Google Cloud Platform
-1. Google Storage
-2. Compute Instance 
-3. BigQuery
-4. Looker Studio
+1. **Extract** — Lee `uber_data.csv` desde Google Cloud Storage (autenticado con service account).
+2. **Transform** — Construye un esquema estrella: 7 dimensiones + 1 tabla de hechos.
+3. **Load** — Exporta las tablas a BigQuery (`uber_data_engineering`).
+4. **Analytics** — SQL une todo en `tbl_analytics` para reportes.
+5. **Visualización** — Dashboard en Looker Studio con KPIs de viajes e ingresos.
 
-Modern Data Pipeine Tool - https://www.mage.ai/
+## Arquitectura
 
-Contibute to this open source project - https://github.com/mage-ai/mage-ai
+```
+GCS (raw CSV) → Mage AI (VM) → BigQuery → Looker Studio
+```
 
+## Documentación completa
 
-## Dataset Used
-TLC Trip Record Data
-Yellow and green taxi trip records include fields capturing pick-up and drop-off dates/times, pick-up and drop-off locations, trip distances, itemized fares, rate types, payment types, and driver-reported passenger counts. 
+Consulta el **[Manual de Usuario](MANUAL_DE_USUARIO.md)** para:
 
-Here is the dataset used in the video - https://github.com/darshilparmar/uber-etl-pipeline-data-engineering-project/blob/main/data/uber_data.csv
+- Configuración paso a paso de GCP (bucket, BigQuery, VM, IAM)
+- Instalación de Mage AI en Ubuntu 24.04
+- Configuración y ejecución del pipeline
+- Creación del dashboard en Looker Studio
+- Solución de problemas frecuentes
 
-More info about dataset can be found here:
-1. Website - https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
-2. Data Dictionary - https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf
+## Estructura del proyecto
 
-## Data Model
-<img src="data_model.jpeg">
+```
+├── MANUAL_DE_USUARIO.md    # Guía detallada de instalación y uso
+├── analytics_query.sql     # Consulta para tbl_analytics
+├── data/uber_data.csv      # Dataset de referencia
+└── mage-files/
+    ├── extract.py          # Bloque Extract (GCS)
+    ├── transform.py        # Bloque Transform (dim/fact)
+    └── load.py             # Bloque Load (BigQuery)
+```
 
-## Complete Video Tutorial 
-Video Link - https://youtu.be/WpQECq5Hx9g
+## Recursos GCP
+
+| Recurso | Valor |
+|---------|-------|
+| Proyecto | `theta-bliss-499713-c3` |
+| Bucket GCS | `uber-raw-romeronina159` |
+| Dataset BigQuery | `uber_data_engineering` |
+| Mage UI | http://35.193.247.86:6789 |
+
+## Dataset
+
+Datos de viajes TLC (Taxi & Limousine Commission) de Nueva York.  
+Fuente: [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)
+
+## Créditos
+
+Basado en el tutorial de [Darshil Parmar](https://github.com/darshilparmar/uber-etl-pipeline-data-engineering-project) y [Mage AI](https://github.com/mage-ai/mage-ai).

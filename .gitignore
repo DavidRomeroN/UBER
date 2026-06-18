@@ -1,0 +1,20 @@
+# Credenciales y secretos
+**/credentials.json
+**/*service-account*.json
+.env
+.env.*
+
+# Entornos Python
+mage-venv/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Mage / IDE
+.mage/
+.idea/
+.vscode/
+
+# Datos locales (opcional: el CSV vive en GCS)
+# data/uber_data.csv
