@@ -1,0 +1,2 @@
+{"operation": "create", "resource": {"type": "pipeline", "uuid": "uber_data_pipeline"}, "timestamp": 1781748684, "user": 1}
+{"operation": "create", "resource": {"type": "pipeline", "uuid": "uber_pipeline_final"}, "timestamp": 1781753820, "user": 1}

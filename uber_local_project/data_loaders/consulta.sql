@@ -1,0 +1,1 @@
+SELECT * FROM fact_table LIMIT 10;

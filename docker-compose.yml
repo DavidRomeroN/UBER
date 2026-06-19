@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # Servicio del Data Warehouse (Reemplazo de BigQuery)
+  postgres:
+    image: postgres:15
+    container_name: uber_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: mage_user
+      POSTGRES_PASSWORD: mage_password
+      POSTGRES_DB: uber_analytics
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - data_network
+
+  # Servicio de Orquestación (Reemplazo de Compute Engine / Mage VM)
+  mage:
+    image: mageai/mageai:latest
+    container_name: uber_mage
+    command: mage start uber_local_project
+    ports:
+      - "6789:6789"
+    volumes:
+      - .:/home/src
+    environment:
+      USER_CODE_PATH: /home/src/uber_local_project
+    networks:
+      - data_network
+
+networks:
+  data_network:
+    driver: bridge
+
+volumes:
+  pgdata:
